@@ -3,10 +3,24 @@
 A Flask web application with Admin, Teacher and Student modules. It uses Google Gemini AI to generate assignments and quiz questions automatically.
 
 ## Features
-- Admin, Teacher and Student login
-- Assignment and quiz management with deadlines
-- Student submissions and auto-grading
-- AI-generated assignments and quiz questions (Gemini AI)
+
+### Admin
+- Secure admin login
+- Add and manage staff (teachers)
+
+### Staff (Teacher)
+- Assign tasks and assignments to students
+- Create quizzes with deadlines
+- Upload task materials as PDF or image
+- Use Gemini AI to generate assignments and quiz questions
+- View student submissions and results
+
+### Student
+- View assigned tasks, quizzes and deadlines
+- Read PDF and image materials shared by staff
+- Get notifications for new tasks and approaching deadlines
+- Submit assignments and attend quizzes before the deadline
+- Auto-graded quiz results
 
 ## Tech Stack
 Python, Flask, SQLite, HTML, CSS, Google Gemini AI
