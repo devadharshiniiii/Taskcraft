@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskCraft Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+        }
+
+        .container{
+            width:900px;
+            height:500px;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            display:flex;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .left{
+            flex:1;
+            background:#007bff;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+            text-align:center;
+        }
+
+        .left h1{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        .left p{
+            font-size:18px;
+            line-height:1.6;
+        }
+
+        .right{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+        }
+
+        .right h2{
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        .card{
+            width:100%;
+            margin-bottom:20px;
+            text-align:center;
+        }
+
+        .btn{
+            display:block;
+            width:100%;
+            padding:15px;
+            text-decoration:none;
+            color:white;
+            border-radius:10px;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .staff{
+            background:#28a745;
+        }
+
+        .staff:hover{
+            background:#218838;
+        }
+
+        .student{
+            background:#ff9800;
+        }
+
+        .student:hover{
+            background:#e68900;
+        }
+
+        .admin{
+            background:#dc3545;
+        }
+
+        .admin:hover{
+            background:#c82333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <h1>📚 TaskCraft</h1>
+
+        <p>
+            AI Powered Assignment & Quiz
+            Management System
+        </p>
+
+        <br>
+
+        <h2>🎓 👨‍🏫 🤖</h2>
+
+    </div>
+
+   <div class="right">
+
+    <h2>Welcome Back</h2>
+
+    <form action="/login" method="POST" style="width:100%;">
+
+        <div class="card">
+            <input
+                type="text"
+                name="username"
+                placeholder="User ID"
+                required
+                style="width:100%;padding:15px;border:1px solid #ccc;border-radius:10px;"
+            >
+        </div>
+
+        <div class="card">
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+                style="width:100%;padding:15px;border:1px solid #ccc;border-radius:10px;"
+            >
+        </div>
+
+        <div class="card">
+            <button
+                type="submit"
+                class="btn"
+                style="background:#007bff;border:none;cursor:pointer;"
+            >
+                Login
+            </button>
+        </div>
+
+    </form>
+
+
+</div>
+
+</body>
+</html>

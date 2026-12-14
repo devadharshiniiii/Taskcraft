@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        /* 🎨 GLOBAL STYLES */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* 📑 CARD STYLES (Based on Login Theme) */
+        .header, .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 📋 HEADER & TEXT STYLES */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #333;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #f4f6f9;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .assignment-box p {
+            color: #555;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .deadline {
+            color: #ff9800; /* Matching the student theme orange */
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #eee;
+            margin: 20px 0;
+        }
+
+        /* 📥 FORM INPUTS & BUTTONS */
+        input, textarea, input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: 0.3s;
+            background: #f9fbfd;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        /* Modernized upload button matching the login design */
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* 🚪 LOGOUT BUTTON */
+        .logout {
+            display: inline-block;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logout:hover {
+            background: white;
+            color: #ff3b30;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 🔔 NOTIFICATION BELL RE-DESIGNED */
+        .notif-container {
+            position: relative;
+        }
+
+        .bell-icon {
+            cursor: pointer;
+            font-size: 26px;
+            background: #f4f6f9;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .bell-icon:hover {
+            background: #e2e8f0;
+        }
+
+        #count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff3b30;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 3px 7px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #notifBox {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 55px;
+            background: white;
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 10px;
+            z-index: 1000;
+            border: 1px solid #eee;
+        }
+
+        .notif-item {
+            padding: 12px;
+            border-bottom: 1px solid #f4f6f9;
+            cursor: pointer;
+            font-size: 14px;
+            color: #444;
+            transition: 0.2s;
+            border-radius: 8px;
+        }
+
+        .notif-item:hover {
+            background: #f0f7ff;
+            color: #007bff;
+        }
+        
+        .notif-item.unread {
+            font-weight: bold;
+            background: #f7f9fc;
+        }
+
+        /* 🎛️ QUIZ GRID SYSTEM */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .quiz-subcard {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #ff9800; /* AI Orange Theme */
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🎓 Student Dashboard</h1>
+            <p>Welcome to TaskCraft</p>
+        </div>
+        
+        <div class="notif-container">
+            <span onclick="toggleNotifications()" class="bell-icon">
+                🔔 <span id="count"></span>
+            </span>
+
+            <div id="notifBox"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>✍️ Pending Quizzes</h2>
+        <div class="quiz-grid">
+            {% for quiz in quizzes %}
+            <div class="quiz-subcard">
+                <h3 style="margin-top: 0; font-size: 18px;">📋 Topic: {{ quiz[1] }}</h3>
+                <p style="color: #666; margin-top: 8px; font-size: 14px;">🔢 Questions: {{ quiz[2] }}</p>
+                <p style="color: #ff3b30; margin-top: 5px; font-size: 14px; font-weight: bold;">📅 Deadline: {{ quiz[3] }}</p>
+                
+                <a href="/take_quiz/{{ quiz[0] }}" style="display: block; text-align: center; margin-top: 15px; padding: 10px; background: #ff9800; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: 0.2s;">
+                    Start Quiz 🚀
+                </a>
+            </div>
+            {% endfor %}
+            
+            {% if not quizzes %}
+                <p style="color: #666; font-style: italic;">No quizzes assigned at the moment! 🎉</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📚 Assignments</h2>
+
+        {% for assignment in assignments %}
+        <div style="border: 1px solid #ddd; border-radius: 12px; padding: 15px; margin-bottom: 15px; background: #fafafa;">
+            <h3>{{ loop.index }}. {{ assignment[1] }}</h3>
+            <div style="line-height: 1.8; white-space: pre-line; margin: 10px 0; color: #444;">
+                {{ assignment[2] }}
+            </div>
+            <p class="deadline">📅 Deadline: {{ assignment[3] }}</p>
+        </div>
+        {% endfor %}
+
+        {% if not assignments %}
+            <p style="color: #666; font-style: italic;">No assignments found! 🎉</p>
+        {% endif %}
+    </div>
+<div class="card">
+    <h2>📤 Submit Assignment (PDF/Images/ZIP)</h2>
+
+    <form method="POST" action="/submit_assignment" enctype="multipart/form-data">
+        <input type="text" name="reg_no" placeholder="Register Number" required>
+        <input type="text" name="assignment_title" placeholder="Assignment Title" required>
+        
+        <input type="file" name="file" accept=".pdf, .png, .jpg, .jpeg, .gif, .zip" required>
+
+        <button type="submit">Upload Assignment</button>
+    </form>
+</div>
+
+    <a class="logout" href="/">🚪 Logout Dashboard</a>
+
+</div>
+
+<script>
+let userType = "student";
+
+/* 🔔 NOTIFICATIONS FUNCTIONALITY */
+function loadNotifications() {
+    fetch("/get_notifications/" + userType)
+    .then(res => res.json())
+    .then(data => {
+        let box = document.getElementById("notifBox");
+        let count = document.getElementById("count");
+
+        box.innerHTML = "";
+        let unread = 0;
+
+        data.forEach(n => {
+            let isUnreadClass = (n.is_read == 0) ? "unread" : "";
+            if(n.is_read == 0){
+                unread++;
+            }
+
+            box.innerHTML += `
+                <div class="notif-item ${isUnreadClass}" onclick="markRead(${n.id})">
+                    ${n.message}
+                </div>
+            `;
+        });
+
+        count.innerText = unread > 0 ? unread : "";
+        count.style.display = unread > 0 ? "flex" : "none";
+    });
+}
+
+function toggleNotifications(){
+    let box = document.getElementById("notifBox");
+    // FIX: Fallback value checks properly now
+    if (box.style.display === "block") {
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+
+function markRead(id){
+    fetch("/mark_read/" + id)
+    .then(() => loadNotifications());
+}
+
+/* INIT */
+loadNotifications();
+setInterval(loadNotifications, 5000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Assignment Generator</title>
+
+    <style>
+        /* 🎨 GLOBAL STYLES */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* 📑 PREMIUM CARD STYLES */
+        .card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-left: 6px solid #ff9800; /* AI Orange Accent Border */
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 📋 TITLE & HEADINGS */
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            font-size: 32px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 📥 FORM INPUTS & TEXTAREA */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: 0.3s;
+            background: #f4f6f9;
+            color: #444;
+        }
+
+        /* Readonly title look subtle */
+        input[readonly] {
+            background: #eef2f7;
+            font-weight: 600;
+            color: #007bff;
+            border-color: #ced4da;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 300px;
+            font-family: 'Courier New', Courier, monospace; /* Making code/content look clean */
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            border-color: #ff9800;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 8px rgba(255, 152, 0, 0.2);
+        }
+
+        /* 🔘 SAVE BUTTON (AI Theme Orange) */
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #e68900, #e65100);
+            transform: translateY(-2px);
+        }
+
+        /* ⬅️ BACK TO DASHBOARD LINK (Glassmorphism) */
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            background: #f4f6f9;
+            color: #555;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            background: #e2e8f0;
+            color: #ff3b30;
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🤖 AI Assignment Generator</h1>
+
+    <div class="container">
+
+        <div class="card">
+
+            <form method="POST" action="/save_ai_assignment">
+
+                <div class="title">📌 Assignment Title</div>
+                <input type="text"
+                       name="title"
+                       value="{{ title }}"
+                       readonly>
+
+                <div class="title" style="margin-top: 20px;">
+                    🧠 Generated Content
+                </div>
+                <textarea name="description" rows="15">{{ result }}</textarea>
+
+                <button type="submit">
+                    💾 Save & Publish Assignment
+                </button>
+
+            </form>
+
+            <a class="back" href="/teacher_dashboard">
+                ⬅ Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

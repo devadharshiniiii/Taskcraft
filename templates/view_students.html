@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Students</title>
+
+    <style>
+        /* 🎨 GLOBAL STYLES */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            font-size: 32px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 10px 0;
+        }
+
+        /* 📑 PREMIUM STUDENT CARD STYLES */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid #ff9800; /* Matching student login orange */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 👤 AVATAR STYLES */
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff9800, #e68900); /* Student Orange Theme */
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .reg {
+            color: #777;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        /* 🏷️ STATUS BADGE */
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 14px;
+            background: #e0f7e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ⬅️ BACK BUTTON STYLES */
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #007bff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>👨‍🎓 Student List</h1>
+
+    <div class="container">
+
+        {% for student in students %}
+
+        <div class="card">
+
+            <div class="avatar">
+                {{ student[2][0]|upper }}
+            </div>
+
+            <div class="name">
+                {{ student[2] }}
+            </div>
+
+            <div class="reg">
+                Reg No: {{ student[1] }}
+            </div>
+
+            <div class="badge">
+                ● Active Student
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/teacher_dashboard" class="back-btn">⬅️ Back to Dashboard</a>
+
+</body>
+</html>

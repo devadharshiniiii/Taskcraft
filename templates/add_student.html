@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+
+    <style>
+        /* 🎨 GLOBAL STYLES */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 📑 PREMIUM CARD STYLES */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .container:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            background: #f4f6f9;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* 📥 FORM INPUTS */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+            background: #f9fbfd;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            background: white;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        /* 🔘 BUTTON STYLES */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #007bff; /* Primary Blue from theme */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.25);
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* ⬅️ BACK LINK (Glassmorphism inspired style) */
+        .back {
+            margin-top: 25px;
+        }
+
+        .back a {
+            display: inline-block;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: #f4f6f9;
+            transition: 0.3s;
+        }
+
+        .back a:hover {
+            background: #e2e8f0;
+            color: #ff3b30; /* Highlight on hover */
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">👨‍🎓</div>
+
+    <h1>Add Student</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="reg_no"
+               placeholder="Register Number"
+               required>
+
+        <input type="text"
+               name="name"
+               placeholder="Student Name"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">
+            ➕ Add Student
+        </button>
+
+    </form>
+
+    <div class="back">
+        <a href="/teacher_dashboard">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>
